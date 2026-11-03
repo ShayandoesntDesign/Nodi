@@ -1,3 +1,7 @@
+import Link from "next/link";
+
+import { getCurrentUser } from "@/lib/auth";
+
 const pillars = [
   { title: "Requests", description: "Capture incoming work with structured intake." },
   { title: "Processes", description: "Turn intake into deterministic steps." },
@@ -12,7 +16,9 @@ const workflowStages = [
   "Workflow execution",
 ];
 
-export default function Home() {
+export default async function Home() {
+  const user = await getCurrentUser();
+
   return (
     <main className="min-h-screen bg-stone-50 text-slate-900">
       <div className="mx-auto max-w-6xl px-6 py-20">
@@ -25,8 +31,22 @@ export default function Home() {
               Keep business moving.
             </h1>
           </div>
-          <div className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium shadow-sm">
-            Day 0 foundation
+
+          <div className="flex items-center gap-3">
+            {user ? (
+              <Link href="/dashboard" className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700">
+                Open dashboard
+              </Link>
+            ) : (
+              <>
+                <Link href="/login" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-300">
+                  Sign in
+                </Link>
+                <Link href="/signup" className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700">
+                  Create account
+                </Link>
+              </>
+            )}
           </div>
         </header>
 

@@ -37,6 +37,115 @@ OBSERVE → DOCUMENT → ANALYZE → PLAN → IMPLEMENT → SELF-REVIEW → TEST
 - Keep public APIs and documentation aligned.
 - Keep local developer setup reproducible.
 
+# NODI STORAGE RULE — PERMANENT
+
+## Canonical Workspace
+
+The canonical Nodi project location is:
+
+`E:\Nodi`
+
+This is the only approved working directory for Nodi development.
+
+## Storage Requirement
+
+All Nodi-controlled project data must be stored on the E: drive.
+
+This includes:
+
+- source code
+- Git repository
+- node_modules
+- Next.js build output
+- Prisma files
+- SQLite database
+- uploaded project files
+- generated files
+- logs
+- backups
+- tests
+- documentation
+- local development artifacts
+- project-specific temporary files
+
+Do not intentionally create or store Nodi project data on C:.
+
+## Database
+
+The Nodi development database must remain on E:.
+
+Do not configure Prisma/SQLite to use a C: path.
+
+## Development
+
+All development commands must be executed from:
+
+`E:\Nodi`
+
+Examples:
+
+```bash
+cd /d E:\Nodi
+npm run dev
+npm test
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Path Discipline
+
+Never introduce hard-coded Nodi paths pointing to:
+
+`C:\Users\...`
+
+or any other C: location.
+
+If a project-specific path is required, prefer a path relative to `E:\Nodi`.
+
+## Existing C: Copy
+
+The old C: repository must not be treated as the canonical Nodi project.
+
+Do not continue development against the old C: copy.
+
+Before deleting the old copy, verify that:
+
+- E:\Nodi contains the complete repository
+- Git history is preserved
+- database works
+- dependencies work
+- development server works
+- tests pass
+- typecheck passes
+- lint passes
+- production build passes
+
+## Windows/System Exceptions
+
+Nodi cannot control operating-system-level files created by Windows, Node.js, npm, Git, antivirus software, IDEs, or other global system software.
+
+Therefore this rule means:
+
+All Nodi-controlled project storage must be on E:.
+
+Do not claim that every system-level cache or Windows file is on E:.
+
+## Verification
+
+At the beginning of every autonomous development session:
+
+1. Verify current directory.
+2. Verify Git repository root.
+3. Verify database location.
+4. Verify project-specific environment paths.
+5. Confirm they point to E:\Nodi.
+
+If a Nodi-specific resource unexpectedly points to C:, correct it before continuing development.
+
+This rule has priority over convenience.
+
+Do not move Nodi back to C: to simplify a development task.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

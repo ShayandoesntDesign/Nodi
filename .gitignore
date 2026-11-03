@@ -33,3 +33,41 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Additional safety rules
+.env*
+!.env.example
+!.env.*.example
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Private keys and certificates
+*.key
+*.p12
+*.pfx
+
+# Log files
+*.log
+
+# Additional safety rules
+.env*
+!.env.example
+!.env.*.example
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Private keys and certificates
+*.key
+*.p12
+*.pfx
+
+# Log files
+*.log
